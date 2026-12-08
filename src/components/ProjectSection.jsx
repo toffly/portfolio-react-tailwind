@@ -1,4 +1,8 @@
-import { ExternalLink, GitBranchIcon, GitForkIcon } from "lucide-react";
+import {
+  ArrowRight,
+  ExternalLink,
+  GitBranchIcon,
+} from "lucide-react";
 
 const projects = [
   {
@@ -6,7 +10,7 @@ const projects = [
     title: "Shop Cart",
     description:
       "Next.js e-commerce website using sanity for fetchings and motion for animations.",
-    image: "/public/projects/shop-cart.PNG",
+    image: "/projects/shop-cart.PNG",
     tags: ["React", "Next.js", "Tailwind", "Sanity", "Motion"],
     demoUrl: "https://nextjs-e-commerce-one-steel.vercel.app",
     githubUrl: "https://github.com/toffly/nextjs-e-commerce",
@@ -16,7 +20,7 @@ const projects = [
     title: "Quick Cart",
     description:
       "Full-stack e-commerce web app built with React, Express, Prisma, and PostgreSQL.",
-    image: "/public/projects/quick-cart.PNG",
+    image: "/projects/quick-cart.PNG",
     tags: ["React", "PostgreSQL", "Tailwind", "Express", "Node.js", "Prisma"],
     demoUrl: "https://quick-cart-jade-omega.vercel.app",
     githubUrl: "https://github.com/toffly/QuickCart",
@@ -26,7 +30,7 @@ const projects = [
     title: "Signalis Stock Tracker",
     description:
       "Track real-time stock prices, get personalized alerts and explore detailed company insights.",
-    image: "/public/projects/signalist.PNG",
+    image: "/projects/signalist.PNG",
     tags: ["React", "Tailwind", "MongoDB", "Inngest", "Tailwind"],
     demoUrl: "https://quick-cart-jade-omega.vercel.app",
     githubUrl: "https://github.com/toffly/QuickCart",
@@ -35,7 +39,7 @@ const projects = [
     id: 4,
     title: "Dev Events Hub",
     description: "Nextjs blog types websites with Mongodb Database",
-    image: "/public/projects/dev-events.PNG",
+    image: "/projects/dev-events.PNG",
     tags: ["React", "Next.js", "Tailwind", "MongoDB", "Cloudinary"],
     demoUrl: "https://dev-events-nextjs-16-tan.vercel.app",
     githubUrl: "https://github.com/toffly/dev-events-nextjs-16",
@@ -45,7 +49,7 @@ const projects = [
     title: "Macbook Landing Pages",
     description:
       "An implementation of macbook landing pages using GSAP for smooth animation",
-    image: "/public/projects/mac-landing.PNG",
+    image: "/projects/mac-landing.PNG",
     tags: ["React", "Tailwind", "GSAP", "Three.js", "Zustand"],
     demoUrl:
       "https://macbook-landing-nextjs-q6cnfvq41-tofflys-projects.vercel.app",
@@ -56,7 +60,7 @@ const projects = [
     title: "Gsap Milk",
     description:
       "Clone of Milk products for educationnal purpose of learning GSAP ",
-    image: "/public/projects/gsap-milk.PNG",
+    image: "/projects/gsap-milk.PNG",
     tags: ["React", "Tailwind", "GSAP"],
     demoUrl: "https://gsap-milk.vercel.app",
     githubUrl: "https://github.com/toffly/gsap-milk",
@@ -65,7 +69,7 @@ const projects = [
     id: 7,
     title: "Mojito Gsap",
     description: "Bar website showcase menu and animation using GSAP",
-    image: "/public/projects/gsap-mojito.PNG",
+    image: "/projects/gsap-mojito.PNG",
     tags: ["React", "Tailwind", "GSAP"],
     demoUrl: "https://mojito-gsap-seven.vercel.app",
     githubUrl: "https://github.com/toffly/mojito-gsap",
@@ -74,7 +78,7 @@ const projects = [
     id: 8,
     title: "YC Directory",
     description: "Nextjs tailwind and sanity showcase of blog website",
-    image: "/public/projects/yc-directory.PNG",
+    image: "/projects/yc-directory.PNG",
     tags: ["React", "Next.js", "Tailwind", "Sanity"],
     demoUrl: "https://yc-directory-indol-nine.vercel.app",
     githubUrl: "https://github.com/toffly/YC_Directory",
@@ -83,7 +87,7 @@ const projects = [
     id: 9,
     title: "MacOS Portfolio",
     description: "Portfolio with theme of MacOS using GSAP",
-    image: "/public/projects/gsap-mac-portfolio.PNG",
+    image: "/projects/gsap-mac-portfolio.PNG",
     tags: ["React", "Tailwind", "Zustand", "GSAP"],
     demoUrl: "https://mojito-gsap-sqou.vercel.app",
     githubUrl: "https://github.com/toffly/MacOs_Portfolio",
@@ -123,8 +127,8 @@ const ProjectSection = () => {
 
               <div className="p-6">
                 <div className="flex flex-wrap gap-2 mb-4">
-                  {project.tags.map((tag) => (
-                    <span className="px-2 py-1 text-xs font-medium rounded-full bg-primary/20 text-secondary-foreground border">
+                  {project.tags.map((tag,index) => (
+                    <span key={index} className="px-2 py-1 text-xs font-medium rounded-full bg-primary/20 text-secondary-foreground border">
                       {tag}
                     </span>
                   ))}
@@ -151,6 +155,12 @@ const ProjectSection = () => {
               </div>
             </div>
           ))}
+        </div>
+
+        <div className="text-center mt-12">
+          <a href="https://github.com/toffly" target="_blank" className="cosmic-button w-fit flex justify-center items-center mx-auto gap-2">
+            Check my Github <ArrowRight size={16} />
+          </a>
         </div>
       </div>
     </section>

@@ -5,6 +5,7 @@ import HeroSection from "../components/HeroSection"
 import AboutSection from "../components/AboutSection"
 import SkillsSections from "../components/SkillsSections"
 import ProjectSection from "../components/ProjectSection"
+import ContactSection from "../components/ContactSection"
 
 const Home = () => {
   return (
@@ -18,6 +19,7 @@ const Home = () => {
             <AboutSection/>
             <SkillsSections/>
             <ProjectSection/>
+            <ContactSection/>
         </main>
 
     </div>
