@@ -1,14 +1,18 @@
 import { LineChartIcon, Mail, Map, Phone, Send } from "lucide-react";
+import { useState } from "react";
 
 const ContactSection = () => {
-    
-    const handleSubmit = (e) =>{
-        e.preventDefault()
+  const [isSubmit, setIsSubmit] = useState(false);
 
-        setTimeout(() => {
+  const handleSubmit = (e) => {
+    e.preventDefault();
 
-        },1500)
-    }
+    setIsSubmit(true);
+
+    setTimeout(() => {
+      setIsSubmit(false);
+    }, 1500);
+  };
 
   return (
     <section id="contact" className="py-24 px-4 relative bg-secondary/30">
@@ -81,7 +85,12 @@ const ContactSection = () => {
             <h3 className="text-2xl font-semibold mb-6">Send a Message</h3>
             <form className="space-y-6">
               <div>
-                <label htmlFor="name" className="block text-sm font-medium mb-2">Your Name</label>
+                <label
+                  htmlFor="name"
+                  className="block text-sm font-medium mb-2"
+                >
+                  Your Name
+                </label>
                 <input
                   type="text"
                   id="name"
@@ -93,7 +102,12 @@ const ContactSection = () => {
               </div>
 
               <div>
-                <label htmlFor="email" className="block text-sm font-medium mb-2">Your Email</label>
+                <label
+                  htmlFor="email"
+                  className="block text-sm font-medium mb-2"
+                >
+                  Your Email
+                </label>
                 <input
                   type="email"
                   id="email"
@@ -105,7 +119,12 @@ const ContactSection = () => {
               </div>
 
               <div>
-                <label htmlFor="message" className="block text-sm font-medium mb-2">Your Message</label>
+                <label
+                  htmlFor="message"
+                  className="block text-sm font-medium mb-2"
+                >
+                  Your Message
+                </label>
                 <textarea
                   id="message"
                   name="message"
@@ -115,7 +134,14 @@ const ContactSection = () => {
                 />
               </div>
 
-              <button type="submit" className={`cosmic-button w-full flex items-center justify-center gap-2`}>Send Message <Send size={16}/></button>
+              <button
+                type="submit"
+                disabled={isSubmit}
+                onClick={handleSubmit}
+                className={`cosmic-button w-full flex items-center justify-center gap-2`}
+              >
+                {isSubmit ? "Sending..." : "Send Message"} <Send size={16} />
+              </button>
             </form>
           </div>
         </div>
