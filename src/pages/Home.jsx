@@ -1,29 +1,30 @@
-import ThemeToggle from "@/components/ThemeToggle"
-import StarBackground from "../components/StarBackground"
-import Navbar from "../components/Navbar"
-import HeroSection from "../components/HeroSection"
-import AboutSection from "../components/AboutSection"
-import SkillsSections from "../components/SkillsSections"
-import ProjectSection from "../components/ProjectSection"
-import ContactSection from "../components/ContactSection"
+import ThemeToggle from "@/components/ThemeToggle";
+import StarBackground from "../components/StarBackground";
+import Navbar from "../components/Navbar";
+import HeroSection from "../components/HeroSection";
+import AboutSection from "../components/AboutSection";
+import SkillsSections from "../components/SkillsSections";
+import ProjectSection from "../components/ProjectSection";
+import ContactSection from "../components/ContactSection";
+import FooterSection from "../components/FooterSection";
 
 const Home = () => {
   return (
     <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
-        <ThemeToggle/>
-        <StarBackground/>
-        <Navbar/>
+      <ThemeToggle />
+      <StarBackground />
+      <Navbar />
 
-        <main>
-            <HeroSection/>
-            <AboutSection/>
-            <SkillsSections/>
-            <ProjectSection/>
-            <ContactSection/>
-        </main>
-
+      <main>
+        <HeroSection />
+        <AboutSection />
+        <SkillsSections />
+        <ProjectSection />
+        <ContactSection />
+      </main>
+      <FooterSection />
     </div>
-  )
-}
+  );
+};
 
-export default Home
+export default Home;

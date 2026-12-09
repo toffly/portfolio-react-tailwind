@@ -1,17 +1,38 @@
-import { LineChartIcon, Mail, Map, Phone, Send } from "lucide-react";
-import { useState } from "react";
+import { GitHubLogoIcon, LinkedInLogoIcon } from "@radix-ui/react-icons";
+import { Mail, Map, Phone, Send } from "lucide-react";
+import { useRef, useState } from "react";
+import emailjs from "@emailjs/browser";
 
 const ContactSection = () => {
   const [isSubmit, setIsSubmit] = useState(false);
+
+  const ref = useRef();
+
+  const sendEmail = () => {
+    (emailjs
+      .sendForm(
+        import.meta.env.VITE_SERVICE_ID,
+        import.meta.env.VITE_TEMPLATE_ID,
+        ref.current,
+        import.meta.env.VITE_PUBLIC_KEY,
+      )
+      .then(() => {
+        alert("Message sent successfully!");
+        ref.current.reset();
+      }),
+      (error) => {
+        alert("Failed to send message, please try again.", error.text);
+      });
+  };
 
   const handleSubmit = (e) => {
     e.preventDefault();
 
     setIsSubmit(true);
 
-    setTimeout(() => {
+    sendEmail().then(() => {
       setIsSubmit(false);
-    }, 1500);
+    });
   };
 
   return (
@@ -75,26 +96,32 @@ const ContactSection = () => {
             <div className="pt-8">
               <h4 className="font-medium mb-4">Connect With Me</h4>
               <div className="flex space-x-4 justify-center">
-                <a href="#" target="_blank">
-                  <LineChartIcon />
+                <a href="https://github.com/toffly" target="_blank">
+                  <GitHubLogoIcon className="w-8 h-8" />
+                </a>
+                <a
+                  href="https://www.linkedin.com/in/peerapat-mapitak-a29358320/"
+                  target="_blank"
+                >
+                  <LinkedInLogoIcon className="w-8 h-8" />
                 </a>
               </div>
             </div>
           </div>
           <div className="bg-card p-8 rounded-lg shadow-xs">
             <h3 className="text-2xl font-semibold mb-6">Send a Message</h3>
-            <form className="space-y-6">
+            <form ref={ref} className="space-y-6" onSubmit={handleSubmit}>
               <div>
                 <label
-                  htmlFor="name"
+                  htmlFor="title"
                   className="block text-sm font-medium mb-2"
                 >
                   Your Name
                 </label>
                 <input
                   type="text"
-                  id="name"
-                  name="name"
+                  id="title"
+                  name="title"
                   required
                   className="w-full px-4 py-3 rounded-md border border-input bg-background outline-hidden focus:ring-2 focus:ring-primary"
                   placeholder="Peerapat Mapitak..."
@@ -137,7 +164,6 @@ const ContactSection = () => {
               <button
                 type="submit"
                 disabled={isSubmit}
-                onClick={handleSubmit}
                 className={`cosmic-button w-full flex items-center justify-center gap-2`}
               >
                 {isSubmit ? "Sending..." : "Send Message"} <Send size={16} />
